@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Jaeger Trace Demo (Express 4 + EJS)</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; line-height: 1.6; }
+    .box { border: 1px solid #ccc; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    button { padding: 8px 16px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h2>ทดสอบ Distributed Tracing (Express 4 + EJS)</h2>
+
+  <!-- ทดสอบ POST -->
+  <div class="box">
+    <h3>1. ทดสอบ POST (Form -> Function -> Third-party)</h3>
+    <form action="/order" method="POST">
+      <label>สินค้า: <input type="text" name="item" value="Mechanical Keyboard" required></label><br><br>
+      <label>จำนวน: <input type="number" name="qty" value="2" required></label><br><br>
+      <button type="submit">สั่งซื้อสินค้า (POST /order)</button>
+    </form>
+
+    <% if (result) { %>
+      <h4>ผลลัพธ์:</h4>
+      <p><strong>Trace ID:</strong> <code><%= result.traceId %></code></p>
+      <pre><%= JSON.stringify(result.orderSummary, null, 2) %></pre>
+    <% } %>
+  </div>
+
+  <!-- ทดสอบ GET -->
+  <div class="box">
+    <h3>2. ทดสอบ GET (API -> Third-party)</h3>
+    <button onclick="fetchUsers()">ดึงข้อมูลผู้ใช้ (GET /api/users)</button>
+    <pre id="get-result">กดปุ่มเพื่อทดสอบ...</pre>
+  </div>
+
+  <script>
+    async function fetchUsers() {
+      const res = await fetch('/api/users');
+      const data = await res.json();
+      document.getElementById('get-result').textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
